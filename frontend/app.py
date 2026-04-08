@@ -1,10 +1,11 @@
 from flask import Flask, jsonify, request, render_template
 from datetime import datetime
 import requests
+import os
 
 app = Flask(__name__)
 
-BACkEND_URL = 'http://localhost:9000'
+BACKEND_URL = os.getenv('BACKEND_URL', 'http://localhost:9000')
 
 @app.route('/')
 def home():
@@ -16,12 +17,12 @@ def home():
 @app.route('/submit', methods=['POST'])
 def submit():
     form_data = dict(request.form)
-    requests.post(BACkEND_URL + '/submit', json=form_data)
+    requests.post(BACKEND_URL + '/submit', json=form_data)
     return 'Form data submitted successfully!'
 
 @app.route('/get_data')
 def get_data():
-    response = requests.get(BACkEND_URL + '/view')
+    response = requests.get(BACKEND_URL + '/view')
     data = response.json()
     return data
 
